@@ -2,7 +2,7 @@ export const SOURCES=['Sahibinden','Hepsiemlak','Emlakjet'];
 export const TTL=24*60*60*1000;
 export const normalize=s=>String(s??'').toLocaleLowerCase('tr-TR').replace(/ı/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').replace(/\s+/g,' ').trim();
 export function safeURL(s){try{let u=new URL(s);return u.protocol==='https:'?u.href:''}catch{return ''}}
-export function excluded(r){return /hisseli|arsa tapu|tapuda.{0,15}(dukkan|depo|ofis)|borclu devir|kooperatif|ilk odeme|pesinat|ofis\s*\/\s*daire/.test(normalize([r.title,r.deed,r.description].join(' ')))||r.removed===true||r.hardRisk===true||/uygun degil/.test(normalize(r.credit));}
+export function excluded(r){return /hisseli|arsa tapu|tapu kaydi yok|tapusuz|tapuda.{0,15}(dukkan|depo|ofis)|borclu devir|kooperatif|ilk odeme|pesinat|ofis\s*\/\s*daire/.test(normalize([r.title,r.deed,r.description].join(' ')))||r.removed===true||r.hardRisk===true||/uygun degil/.test(normalize(r.credit));}
 export function freshness(r,now=Date.now()){
  const age=now-Date.parse(r.observedAt);
  if(!Number.isFinite(age)||age< -300000)return 'unknown';
@@ -21,12 +21,20 @@ export function score(r){
 }
 export function completeness(r){return ['price','rooms','grossM2','netM2','ageLabel','floor','credit','deed'].filter(k=>r[k]!==null&&r[k]!==undefined&&r[k]!==''&&!/belirsiz|bilinmiyor/i.test(r[k])).length;}
 export function moduleFor(price){return price<4500000?'economic':price<=6250000?'main':'expanded';}
-export function validRow(r){return SOURCES.includes(r.source)&&r.sourceId&&safeURL(r.url)&&Number.isFinite(r.price)&&r.price>0&&r.price<=7500000&&/^\d+(?:[,.]\d+)?\s*\+\s*[1-9]\d*$/.test(r.rooms)&&r.neighborhood&&!excluded(r);}
+export function validObservation(r){return SOURCES.includes(r.source)&&r.sourceId&&safeURL(r.url)&&Number.isFinite(r.price)&&r.price>0&&/^\d+(?:[,.]\d+)?\s*\+\s*[1-9]\d*$/.test(r.rooms)&&r.neighborhood;}
+export function validRow(r){return validObservation(r)&&r.price<=7500000&&!excluded(r);}
 export function mergeScan(data,scan){
  const seen=new Set(); const old=new Map(data.listings.map(r=>[r.id,r]));
- const incoming=scan.rows.filter(validRow).map(r=>{let id=r.source+':'+r.sourceId;seen.add(id);const prior=old.get(id)||{};return {...prior,...r,id,evidenceKind:'list',observedAt:scan.checkedAt,firstSeen:prior.firstSeen||scan.checkedAt,previousPrice:prior.price&&prior.price!==r.price?prior.price:prior.previousPrice,missingFromLatest:false};});
+ const rows=scan.status==='ok'?[...new Map(scan.rows.filter(r=>r.source===scan.source&&validObservation(r)).map(r=>[r.source+':'+r.sourceId,r])).values()]:[];
+ const incoming=rows.map(r=>{const id=r.source+':'+r.sourceId;seen.add(id);const prior=old.get(id)||{};const observedAt=r.observedAt||scan.checkedAt;
+  if(prior.observedAt&&Date.parse(observedAt)<Date.parse(prior.observedAt))return prior;
+  const history=[...(prior.priceHistory||[])];if(!history.length&&prior.price)history.push({price:prior.price,observedAt:prior.observedAt||observedAt,kind:prior.evidenceKind||'legacy'});
+  if(!history.length||history.at(-1).price!==r.price)history.push({price:r.price,observedAt,kind:scan.transport||r.transport||'list'});
+  const merged={...prior,...r,id,evidenceKind:'list',observedAt,firstSeen:prior.firstSeen||observedAt,previousPrice:prior.price&&prior.price!==r.price?prior.price:prior.previousPrice,missingFromLatest:false,priceHistory:history.slice(-100),fieldEvidence:{...(prior.fieldEvidence||{}),...(r.fieldEvidence||{})},transport:scan.transport||r.transport||'http-structured'};
+  const keys=['title','price','rooms','grossM2','netM2','ageLabel','floor','deed','credit','occupancy'];const fingerprint=JSON.stringify(keys.map(k=>merged[k]??null));merged.contentFingerprint=fingerprint;merged.contentChangedAt=prior.contentFingerprint===fingerprint?prior.contentChangedAt:observedAt;merged.eligibility=validRow(merged)?'eligible':'excluded';return merged;
+ });
  // A successful partial search controls visibility too. Absence is not a removal claim.
  const retained=data.listings.filter(r=>!seen.has(r.id)).map(r=>r.source===scan.source&&scan.status==='ok'?{...r,missingFromLatest:true}:r);
- const health={source:scan.source,status:scan.status,attemptedAt:scan.checkedAt,checkedAt:scan.status==='ok'?scan.checkedAt:(data.sources.find(x=>x.source===scan.source)?.checkedAt||null),coverage:scan.coverage||'Tarama tamamlanmadı',note:scan.note||'',count:incoming.length};
+ const health={source:scan.source,status:scan.status,attemptedAt:scan.checkedAt,checkedAt:scan.status==='ok'?scan.checkedAt:(data.sources.find(x=>x.source===scan.source)?.checkedAt||null),coverage:scan.coverage||'Tarama tamamlanmadı',note:scan.note||'',count:incoming.filter(validRow).length,transport:scan.transport||'http-structured'};
  return {...data,listings:[...incoming,...retained],sources:[...data.sources.filter(s=>s.source!==scan.source),health],publishedAt:new Date().toISOString()};
 }
