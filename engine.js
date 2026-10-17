@@ -9,6 +9,16 @@ export function freshness(r,now=Date.now()){
  if(age>TTL)return 'stale';
  return r.evidenceKind==='list'?'fresh':'imported';
 }
+export function isDuplex(r){
+ const label=normalize([r.title,r.floor].join(' '));
+ if(/\b(?:dubleks|dublex|duplex)\s+(?:degil(?:dir)?|olmayan)\b/.test(label))return false;
+ return !!(r.isDuplex||r.isRoofDuplex||r.isReverseDuplex||/\b(?:dubleks|dublex|duplex)\b/.test(label));
+}
+export function groundFloorPenalty(r){
+ const floor=normalize(r.floor).replace(/[().]/g,' ').replace(/\s+/g,' ').trim();
+ const entrance=/^(?:(?:duz |yuksek )?giris(?: kati?)?(?: zemin)?|zemin(?: kati?)?|0(?: kat)?)$/.test(floor);
+ return entrance&&!isDuplex(r)?15:0;
+}
 export function score(r){
  const p=r.price<=3500000?30:r.price<=4500000?27:r.price<=5250000?24:r.price<=6250000?18:10;
  const n=normalize(r.neighborhood); const loc=['yayla','evliya celebi','cami','postane'].includes(n)?30:['istasyon','icmeler','aydintepe','mimar sinan'].includes(n)?24:['guzelyali','esenyali','fatih','orhangazi','ahmet yesevi','kaynarca'].includes(n)?18:12;
@@ -17,7 +27,8 @@ export function score(r){
  // Unknown age is neutral; known ages add preference points. No document/net/tenant penalties.
  const age=r.age===null||r.age===undefined?10:r.age<=5?15:r.age<=10?13:r.age<=20?10:6;
  const parts=[['Fiyat',p,30],['Konum',loc,30],['Oda tipi',rooms,20],['Bina yaşı',age,15],['Çatı dubleksi',duplex,5]];
- return {total:parts.reduce((s,x)=>s+x[1],0),parts};
+ const penalty=groundFloorPenalty(r),adjustments=penalty?[{label:'Dubleks olmayan giriş / zemin kat',points:-penalty}]:[];
+ return {total:parts.reduce((s,x)=>s+x[1],0)-penalty,parts,adjustments};
 }
 export function completeness(r){return ['price','rooms','grossM2','netM2','ageLabel','floor','credit','deed'].filter(k=>r[k]!==null&&r[k]!==undefined&&r[k]!==''&&!/belirsiz|bilinmiyor/i.test(r[k])).length;}
 export function moduleFor(price){return price<4500000?'economic':price<=6250000?'main':'expanded';}

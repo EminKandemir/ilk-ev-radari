@@ -10,3 +10,5 @@
 .priority-panel{margin-bottom:20px}.priority-panel summary{cursor:pointer;font-size:12px;color:#49673e}.priority-panel ul{list-style:none;padding:0}.priority-panel li{padding:10px 0;border-bottom:1px solid var(--line);font-size:11px;line-height:1.8}.priority-panel li small{display:block;color:#8c9a7e}
 
 .card-bottom button[data-detail]{display:inline-flex;align-items:center;gap:6px}.card-bottom button[data-detail] .external-link-icon{width:14px;height:14px;flex:none;display:block}
+
+.floor-penalty{font-size:10px;color:var(--amber);margin:0 0 10px}.score-adjustment{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:12px 0;padding:12px;border-radius:6px;background:#f7f0e1;color:var(--amber);font-size:12px}.score-adjustment strong{white-space:nowrap}
