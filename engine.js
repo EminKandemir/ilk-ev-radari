@@ -14,21 +14,27 @@ export function isDuplex(r){
  if(/\b(?:dubleks|dublex|duplex)\s+(?:degil(?:dir)?|olmayan)\b/.test(label))return false;
  return !!(r.isDuplex||r.isRoofDuplex||r.isReverseDuplex||/\b(?:dubleks|dublex|duplex)\b/.test(label));
 }
-export function groundFloorPenalty(r){
+export function floorPreference(r){
  const floor=normalize(r.floor).replace(/[().]/g,' ').replace(/\s+/g,' ').trim();
+ const label=normalize([r.title,r.floor].join(' '));
+ if(isDuplex(r)&&(r.isReverseDuplex||/\bters\b.{0,30}\b(?:dubleks|dublex|duplex)\b/.test(label)))return {kind:'reverse',label:'Ters dubleks',points:-5};
+ if(isDuplex(r)&&(r.isRoofDuplex||/\bcati\b.{0,30}\b(?:dubleks|dublex|duplex)\b|\b(?:dubleks|dublex|duplex)\b.{0,30}\bcati\b/.test(label)))return {kind:'roof',label:'Çatı dubleksi',points:5};
+ if(/\bbodrum\b|\bgiris alti\b|^kot\s*-?\d+\b|^-\d+(?: kat)?$/.test(floor))return {kind:'basement',label:'Bodrum / kot altı',points:-25};
  const entrance=/^(?:(?:duz |yuksek )?giris(?: kati?)?(?: zemin)?|zemin(?: kati?)?|0(?: kat)?)$/.test(floor);
- return entrance&&!isDuplex(r)?15:0;
+ if(entrance)return {kind:'ground',label:'Giriş / zemin kat',points:-15};
+ if(/\bara kat\b/.test(floor)||/^[1-9]\d*(?: kati?)?$/.test(floor))return {kind:'middle',label:'Ara / normal kat',points:5};
+ return {kind:'unknown',label:'Kat türü belirsiz',points:0};
 }
 export function score(r){
  const p=r.price<=3500000?30:r.price<=4500000?27:r.price<=5250000?24:r.price<=6250000?18:10;
  const n=normalize(r.neighborhood); const loc=['yayla','evliya celebi','cami','postane'].includes(n)?30:['istasyon','icmeler','aydintepe','mimar sinan'].includes(n)?24:['guzelyali','esenyali','fatih','orhangazi','ahmet yesevi','kaynarca'].includes(n)?18:12;
  const rooms=r.rooms==='2+1'?20:r.rooms==='2,5+1'?18:r.rooms==='3+1'?16:10;
- const duplex=r.isRoofDuplex?5:0;
+ const floor=floorPreference(r);
  // Unknown age is neutral; known ages add preference points. No document/net/tenant penalties.
  const age=r.age===null||r.age===undefined?10:r.age<=5?15:r.age<=10?13:r.age<=20?10:6;
- const parts=[['Fiyat',p,30],['Konum',loc,30],['Oda tipi',rooms,20],['Bina yaşı',age,15],['Çatı dubleksi',duplex,5]];
- const penalty=groundFloorPenalty(r),adjustments=penalty?[{label:'Dubleks olmayan giriş / zemin kat',points:-penalty}]:[];
- return {total:parts.reduce((s,x)=>s+x[1],0)-penalty,parts,adjustments};
+ const parts=[['Fiyat',p,30],['Konum',loc,30],['Oda tipi',rooms,20],['Bina yaşı',age,15],['Kat tercihi',Math.max(floor.points,0),5]];
+ const adjustments=floor.points<0?[{label:floor.label+' tercihi',points:floor.points}]:[];
+ return {total:parts.reduce((s,x)=>s+x[1],0)+Math.min(floor.points,0),parts,adjustments,floorPreference:floor};
 }
 export function completeness(r){return ['price','rooms','grossM2','netM2','ageLabel','floor','credit','deed'].filter(k=>r[k]!==null&&r[k]!==undefined&&r[k]!==''&&!/belirsiz|bilinmiyor/i.test(r[k])).length;}
 export function moduleFor(price){return price<4500000?'economic':price<=6250000?'main':'expanded';}
