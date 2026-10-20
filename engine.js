@@ -31,7 +31,7 @@ export function score(r){
  const rooms=r.rooms==='2+1'?20:r.rooms==='2,5+1'?18:r.rooms==='3+1'?16:10;
  const floor=floorPreference(r);
  // Unknown age is neutral; known ages add preference points. No document/net/tenant penalties.
- const age=r.age===null||r.age===undefined?10:r.age<=5?15:r.age<=10?13:r.age<=20?10:6;
+ const age=r.age===null||r.age===undefined?10:r.age<=5?15:r.age<=10?13:r.age<20?10:r.age<25?4:r.age<30?3:2;
  const parts=[['Fiyat',p,30],['Konum',loc,30],['Oda tipi',rooms,20],['Bina yaşı',age,15],['Kat tercihi',Math.max(floor.points,0),5]];
  const adjustments=floor.points<0?[{label:floor.label+' tercihi',points:floor.points}]:[];
  return {total:parts.reduce((s,x)=>s+x[1],0)+Math.min(floor.points,0),parts,adjustments,floorPreference:floor};
