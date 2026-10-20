@@ -3,7 +3,7 @@ import {TerrainExplorer} from './terrain-map.js';
 import {freshness,score,completeness,moduleFor,excluded,safeURL,normalize,SOURCES} from './engine.js';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>new Intl.NumberFormat('tr-TR').format(n),date=s=>s&&Number.isFinite(Date.parse(s))?new Intl.DateTimeFormat('tr-TR',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Istanbul'}).format(new Date(s)):'Kontrol edilmedi';
-const ageText=r=>r.ageLabel&&!/belirsiz|bilinmiyor/i.test(r.ageLabel)?(String(r.ageLabel)==='0'||/sifir|yeni/.test(normalize(r.ageLabel))?'Sıfır bina':r.ageLabel.replace(/\s+arası$/i,'')+' yaş'):'Yaş bilgisi yok';
+const ageText=r=>r.ageLabel&&!/belirsiz|bilinmiyor/i.test(r.ageLabel)?(String(r.ageLabel)==='0'||/sifir|yeni/.test(normalize(r.ageLabel))?'Sıfır bina':r.ageLabel.replace(/\s+arası$/i,'')+' yaş'):r.source==='Emlakjet'?(r.ageCheckStatus==='not-specified'?'Yaş kaynakta belirtilmemiş':'Yaş: detay kontrolü bekliyor'):'Yaş bilgisi yok';
 const read=(k,def)=>{try{return JSON.parse(localStorage.getItem(k))||def}catch{return def}};
 const persist=()=>{try{localStorage.setItem('ier-v2-saved',JSON.stringify([...saved]));}catch{toast('Tarayıcı kaydetmeye izin vermedi.')}};
 let data,view='list',band='economic',limit=12,map,filtered=[],saved=new Set(read('ier-v2-saved',[])),compare=new Set(),timer;
