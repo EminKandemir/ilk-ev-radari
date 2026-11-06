@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "publishedAt": "2026-11-06T00:04:01.885Z",
+  "publishedAt": "2026-11-06T09:52:10.861Z",
   "importedAt": "2026-10-16T06:16:56.567Z",
   "importSourceAt": "2026-10-16T05:20:51.702Z",
   "ttlHours": 24,
@@ -19480,7 +19480,7 @@
       "transport": "browser-dom",
       "contentFingerprint": "[\"#al Satılık Kiralık Satılık Daire Pendik Esenyalı Mahallesi\",6300000,\"3+1\",135,120,\"11-15\",\"Yüksek giriş\",\"Kat İrtifakı\",\"Krediye Uygun\",\"Kiracı Oturuyor\"]",
       "contentChangedAt": "2026-10-20T04:56:55.052Z",
-      "eligibility": "eligible",
+      "eligibility": "excluded",
       "listPageUrl": "https://www.emlakjet.com/satilik-daire/istanbul-pendik-esenyali-mahallesi?filtreler=max-fiyat=7500000",
       "netM2": 120,
       "ageLabel": "11-15",
@@ -27557,7 +27557,7 @@
       ],
       "contentFingerprint": "[\"Tuzla Yayla Mah 4+1 Yüksek Tavan Dubleks Kiralık Daire\",55000,\"4+1\",160,null,\"5\",\"4. Kat\",null,null,null]",
       "contentChangedAt": "2026-11-05T00:02:09.255Z",
-      "eligibility": "eligible"
+      "eligibility": "excluded"
     },
     {
       "source": "Hepsiemlak",
@@ -67286,7 +67286,7 @@
       "checkedAt": "2026-11-06T00:02:05.201Z",
       "coverage": "2 DOM liste sayfası; kısmi Tuzla kapsamı",
       "note": "0 eşleşen ilan detayı DOM’dan okundu. 0 başarısız sayfa. Görülmeyen kayıtlar güncel listeden gizlenir; kaldırılmış sayılmaz.",
-      "count": 40,
+      "count": 39,
       "transport": "browser-dom"
     },
     {
@@ -67296,7 +67296,7 @@
       "checkedAt": "2026-11-06T00:02:29.250Z",
       "coverage": "11 DOM liste sayfası; kısmi Tuzla / Pendik kapsamı",
       "note": "8 eşleşen ilan detayı DOM’dan okundu. 0 başarısız sayfa. Görülmeyen kayıtlar güncel listeden gizlenir; kaldırılmış sayılmaz.",
-      "count": 176,
+      "count": 175,
       "transport": "browser-dom"
     }
   ],

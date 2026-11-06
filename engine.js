@@ -2,7 +2,12 @@ export const SOURCES=['Sahibinden','Hepsiemlak','Emlakjet'];
 export const TTL=24*60*60*1000;
 export const normalize=s=>String(s??'').toLocaleLowerCase('tr-TR').replace(/ı/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').replace(/\s+/g,' ').trim();
 export function safeURL(s){try{let u=new URL(s);return u.protocol==='https:'?u.href:''}catch{return ''}}
-export function excluded(r){return /hisseli|arsa tapu|tapu kaydi yok|tapusuz|tapuda.{0,15}(dukkan|depo|ofis)|borclu devir|kooperatif|ilk odeme|pesinat|ofis\s*\/\s*daire/.test(normalize([r.title,r.deed,r.description].join(' ')))||r.removed===true||r.hardRisk===true||/uygun degil/.test(normalize(r.credit));}
+export function isRental(r){
+ // Sale search pages can contain miscategorized rental cards. Check the listing itself.
+ let path='';try{path=decodeURIComponent(new URL(r.url).pathname);}catch{}
+ return /\bkiralik\b/.test(normalize(r.title))||/(?:^|[\s/-])kiralik(?:$|[\s/-])/.test(normalize(path))||/^(?:kiralik|rent|rental)$/.test(normalize(r.transactionType));
+}
+export function excluded(r){return isRental(r)||/hisseli|arsa tapu|tapu kaydi yok|tapusuz|tapuda.{0,15}(dukkan|depo|ofis)|borclu devir|kooperatif|ilk odeme|pesinat|ofis\s*\/\s*daire/.test(normalize([r.title,r.deed,r.description].join(' ')))||r.removed===true||r.hardRisk===true||/uygun degil/.test(normalize(r.credit));}
 export function freshness(r,now=Date.now()){
  const age=now-Date.parse(r.observedAt);
  if(!Number.isFinite(age)||age< -300000)return 'unknown';
