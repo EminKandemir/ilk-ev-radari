@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "publishedAt": "2026-11-26T00:05:52.421Z",
+  "publishedAt": "2026-11-26T23:57:44.767Z",
   "importedAt": "2026-10-16T06:16:56.567Z",
   "importSourceAt": "2026-10-16T05:20:51.702Z",
   "ttlHours": 24,
@@ -85594,36 +85594,78 @@
   "sources": [
     {
       "source": "Sahibinden",
-      "status": "ok",
-      "attemptedAt": "2026-11-26T00:05:16.713Z",
+      "status": "unavailable",
+      "attemptedAt": "2026-11-26T23:57:44.636Z",
       "checkedAt": "2026-11-26T00:05:16.713Z",
-      "coverage": "2 DOM liste sayfası; kısmi Tuzla kapsamı",
-      "note": "2 eşleşen ilan detayı DOM’dan okundu. 0 başarısız sayfa. Görülmeyen kayıtlar güncel listeden gizlenir; kaldırılmış sayılmaz.",
-      "count": 35,
+      "coverage": "0 DOM liste sayfası; kısmi kaynak kapsamı",
+      "note": "Tarayıcı aracı kullanılamıyor; yeni kaynak gözlemi yapılamadı.",
+      "count": 0,
       "transport": "browser-dom"
     },
     {
       "source": "Hepsiemlak",
-      "status": "ok",
-      "attemptedAt": "2026-11-26T00:05:31.306Z",
+      "status": "unavailable",
+      "attemptedAt": "2026-11-26T23:57:44.636Z",
       "checkedAt": "2026-11-26T00:05:31.306Z",
-      "coverage": "2 DOM liste sayfası; kısmi Tuzla kapsamı",
-      "note": "0 eşleşen ilan detayı DOM’dan okundu. 0 başarısız sayfa. Görülmeyen kayıtlar güncel listeden gizlenir; kaldırılmış sayılmaz.",
-      "count": 38,
+      "coverage": "0 DOM liste sayfası; kısmi kaynak kapsamı",
+      "note": "Tarayıcı aracı kullanılamıyor; yeni kaynak gözlemi yapılamadı.",
+      "count": 0,
       "transport": "browser-dom"
     },
     {
       "source": "Emlakjet",
-      "status": "ok",
-      "attemptedAt": "2026-11-26T00:05:51.179Z",
+      "status": "unavailable",
+      "attemptedAt": "2026-11-26T23:57:44.636Z",
       "checkedAt": "2026-11-26T00:05:51.179Z",
-      "coverage": "11 DOM liste sayfası; kısmi Tuzla / Pendik kapsamı",
-      "note": "0 eşleşen ilan detayı DOM’dan okundu. 0 başarısız sayfa. Görülmeyen kayıtlar güncel listeden gizlenir; kaldırılmış sayılmaz.",
-      "count": 183,
+      "coverage": "0 DOM liste sayfası; kısmi kaynak kapsamı",
+      "note": "Tarayıcı aracı kullanılamıyor; yeni kaynak gözlemi yapılamadı.",
+      "count": 0,
       "transport": "browser-dom"
     }
   ],
   "history": [
+    {
+      "at": "2026-11-26T23:57:44.636Z",
+      "sources": [
+        {
+          "source": "Emlakjet",
+          "status": "unavailable",
+          "count": 0,
+          "pages": 0,
+          "details": 0,
+          "rejected": 0,
+          "transport": "browser-dom"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T23:57:44.636Z",
+      "sources": [
+        {
+          "source": "Hepsiemlak",
+          "status": "unavailable",
+          "count": 0,
+          "pages": 0,
+          "details": 0,
+          "rejected": 0,
+          "transport": "browser-dom"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-26T23:57:44.636Z",
+      "sources": [
+        {
+          "source": "Sahibinden",
+          "status": "unavailable",
+          "count": 0,
+          "pages": 0,
+          "details": 0,
+          "rejected": 0,
+          "transport": "browser-dom"
+        }
+      ]
+    },
     {
       "at": "2026-11-26T00:05:40.131Z",
       "sources": [
@@ -85998,48 +86040,6 @@
           "pages": 2,
           "details": 1,
           "rejected": 1,
-          "transport": "browser-dom"
-        }
-      ]
-    },
-    {
-      "at": "2026-11-17T00:07:34.205Z",
-      "sources": [
-        {
-          "source": "Emlakjet",
-          "status": "ok",
-          "count": 180,
-          "pages": 11,
-          "details": 0,
-          "rejected": 55,
-          "transport": "browser-dom"
-        }
-      ]
-    },
-    {
-      "at": "2026-11-17T00:07:15.231Z",
-      "sources": [
-        {
-          "source": "Hepsiemlak",
-          "status": "ok",
-          "count": 39,
-          "pages": 2,
-          "details": 0,
-          "rejected": 0,
-          "transport": "browser-dom"
-        }
-      ]
-    },
-    {
-      "at": "2026-11-17T00:07:05.194Z",
-      "sources": [
-        {
-          "source": "Sahibinden",
-          "status": "ok",
-          "count": 38,
-          "pages": 2,
-          "details": 3,
-          "rejected": 2,
           "transport": "browser-dom"
         }
       ]
