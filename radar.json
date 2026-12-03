@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "publishedAt": "2026-12-02T00:04:05.440Z",
+  "publishedAt": "2026-12-03T15:22:05.526Z",
   "importedAt": "2026-10-16T06:16:56.567Z",
   "importSourceAt": "2026-10-16T05:20:51.702Z",
   "ttlHours": 24,
@@ -89839,36 +89839,78 @@
   "sources": [
     {
       "source": "Sahibinden",
-      "status": "ok",
-      "attemptedAt": "2026-12-02T00:03:26.552Z",
+      "status": "unavailable",
+      "attemptedAt": "2026-12-03T15:22:05.431Z",
       "checkedAt": "2026-12-02T00:03:26.552Z",
-      "coverage": "2 DOM liste sayfası; kısmi Tuzla kapsamı",
-      "note": "3 eşleşen ilan detayı DOM’dan okundu. 0 başarısız sayfa. Görülmeyen kayıtlar güncel listeden gizlenir; kaldırılmış sayılmaz.",
-      "count": 35,
+      "coverage": "0 DOM liste sayfası; kısmi kaynak kapsamı",
+      "note": "Tarayıcı bağlantısı kurulamadı. Bu turda ilanlar kontrol edilemedi.",
+      "count": 0,
       "transport": "browser-dom"
     },
     {
       "source": "Hepsiemlak",
-      "status": "ok",
-      "attemptedAt": "2026-12-02T00:03:35.956Z",
+      "status": "unavailable",
+      "attemptedAt": "2026-12-03T15:22:05.431Z",
       "checkedAt": "2026-12-02T00:03:35.956Z",
-      "coverage": "2 DOM liste sayfası; kısmi Tuzla kapsamı",
-      "note": "0 eşleşen ilan detayı DOM’dan okundu. 0 başarısız sayfa. Görülmeyen kayıtlar güncel listeden gizlenir; kaldırılmış sayılmaz.",
-      "count": 40,
+      "coverage": "0 DOM liste sayfası; kısmi kaynak kapsamı",
+      "note": "Tarayıcı bağlantısı kurulamadı. Bu turda ilanlar kontrol edilemedi.",
+      "count": 0,
       "transport": "browser-dom"
     },
     {
       "source": "Emlakjet",
-      "status": "ok",
-      "attemptedAt": "2026-12-02T00:03:58.596Z",
+      "status": "unavailable",
+      "attemptedAt": "2026-12-03T15:22:05.431Z",
       "checkedAt": "2026-12-02T00:03:58.596Z",
-      "coverage": "11 DOM liste sayfası; kısmi Tuzla / Pendik kapsamı",
-      "note": "8 eşleşen ilan detayı DOM’dan okundu. 0 başarısız sayfa. Görülmeyen kayıtlar güncel listeden gizlenir; kaldırılmış sayılmaz.",
-      "count": 178,
+      "coverage": "0 DOM liste sayfası; kısmi kaynak kapsamı",
+      "note": "Tarayıcı bağlantısı kurulamadı. Bu turda ilanlar kontrol edilemedi.",
+      "count": 0,
       "transport": "browser-dom"
     }
   ],
   "history": [
+    {
+      "at": "2026-12-03T15:22:05.431Z",
+      "sources": [
+        {
+          "source": "Emlakjet",
+          "status": "unavailable",
+          "count": 0,
+          "pages": 0,
+          "details": 0,
+          "rejected": 0,
+          "transport": "browser-dom"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-03T15:22:05.431Z",
+      "sources": [
+        {
+          "source": "Hepsiemlak",
+          "status": "unavailable",
+          "count": 0,
+          "pages": 0,
+          "details": 0,
+          "rejected": 0,
+          "transport": "browser-dom"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-03T15:22:05.431Z",
+      "sources": [
+        {
+          "source": "Sahibinden",
+          "status": "unavailable",
+          "count": 0,
+          "pages": 0,
+          "details": 0,
+          "rejected": 0,
+          "transport": "browser-dom"
+        }
+      ]
+    },
     {
       "at": "2026-12-02T00:03:47.395Z",
       "sources": [
@@ -90240,48 +90282,6 @@
           "source": "Emlakjet",
           "status": "ok",
           "count": 183,
-          "pages": 11,
-          "details": 0,
-          "rejected": 53,
-          "transport": "browser-dom"
-        }
-      ]
-    },
-    {
-      "at": "2026-11-23T00:06:41.520Z",
-      "sources": [
-        {
-          "source": "Hepsiemlak",
-          "status": "ok",
-          "count": 37,
-          "pages": 2,
-          "details": 0,
-          "rejected": 0,
-          "transport": "browser-dom"
-        }
-      ]
-    },
-    {
-      "at": "2026-11-23T00:06:34.365Z",
-      "sources": [
-        {
-          "source": "Sahibinden",
-          "status": "ok",
-          "count": 34,
-          "pages": 2,
-          "details": 3,
-          "rejected": 4,
-          "transport": "browser-dom"
-        }
-      ]
-    },
-    {
-      "at": "2026-11-21T23:57:46.256Z",
-      "sources": [
-        {
-          "source": "Emlakjet",
-          "status": "ok",
-          "count": 181,
           "pages": 11,
           "details": 0,
           "rejected": 53,
